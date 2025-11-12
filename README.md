@@ -1,45 +1,129 @@
 # Bug-Repro-Camera-Obscura
 
-Makes every bug disappear when a dev looks at it
+> Makes every bug disappear when a dev looks at it
 
 ## Overview
 
-Bug-Repro-Camera-Obscura is a smart contract system designed to capture and manage elusive software bugs that exhibit observer-dependent behavior. This system provides tools to faithfully replicate problematic states and freeze time-sensitive bugs for proper investigation.
+Bug-Repro-Camera-Obscura is a blockchain-based debugging assistance system built on the Stacks blockchain using Clarity smart contracts. This project provides decentralized bug tracking and reproduction mechanisms that capture elusive bugs in their natural habitat before they vanish under developer scrutiny.
 
-## Description
+## Motivation
 
-The Bug-Repro-Camera-Obscura system addresses the infamous "works on my machine" problem and Heisenbugs - those bugs that change behavior or disappear when you try to observe them. By leveraging blockchain immutability and Clarity smart contracts, this system creates permanent records of bug states and environmental conditions.
+Every developer has encountered the frustrating phenomenon where bugs mysteriously disappear the moment they attempt to investigate them. This project addresses that challenge by implementing smart contracts that:
 
-## Smart Contracts
+- Faithfully replicate production environments where bugs thrive
+- Capture temporal bug states before observation alters their behavior
+- Provide immutable, verifiable bug reproduction scenarios
+
+## Architecture
+
+The system consists of two core smart contracts:
 
 ### 1. works-on-my-machine-emulator
 
-Faithfully replicates the unhelpful state that causes the notorious "works on my machine" scenarios. This contract captures environmental conditions, configuration states, and execution contexts to help developers reproduce issues consistently.
+This contract manages environment configurations and state snapshots that allow developers to replicate the exact conditions under which bugs manifest. It maintains:
 
-**Key Features:**
-- Environment state capture and storage
-- Machine configuration fingerprinting
-- Execution context replication
-- Immutable bug reproduction records
+- Environment state hashes
+- Configuration snapshots
+- Reproduction success metrics
+- Developer machine profiles
 
 ### 2. heisenbug-time-freezer
 
-Captures bugs only while the log level is INFO. This contract specializes in detecting and freezing time-sensitive bugs that appear under specific logging conditions or observation states.
+This contract specializes in capturing transient bugs that only appear under specific temporal conditions. It implements:
 
-**Key Features:**
-- Log-level state tracking
-- Temporal bug state freezing
-- Observer effect mitigation
-- Debugging context preservation
+- Timestamp-based bug state logging
+- Log level configuration tracking
+- Bug observation windows
+- Temporal bug metadata storage
 
-## Technical Stack
+## Features
 
-- **Language:** Clarity
-- **Blockchain:** Stacks
-- **Development Tool:** Clarinet
-- **Testing Framework:** Vitest
+- **Immutable Bug Records**: All bug states are stored on-chain, preventing the "it worked on my machine" syndrome
+- **Decentralized Verification**: Multiple developers can verify bug reproduction independently
+- **Temporal Tracking**: Precise timestamp recording for time-sensitive bugs
+- **Environment Snapshots**: Complete state capture for faithful bug reproduction
+- **Log Level Awareness**: Tracks bugs that only manifest at specific logging levels
 
-## Project Structure
+## Technology Stack
+
+- **Blockchain**: Stacks
+- **Smart Contract Language**: Clarity
+- **Development Framework**: Clarinet
+- **Testing**: Clarinet integrated testing framework
+
+## Getting Started
+
+### Prerequisites
+
+- [Clarinet](https://docs.hiro.so/clarinet) installed
+- Node.js and npm
+- Git
+
+### Installation
+
+```bash
+# Clone the repository
+git clone <repository-url>
+cd Bug-Repro-Camera-Obscura
+
+# Install dependencies
+npm install
+
+# Check contract syntax
+clarinet check
+```
+
+### Running Tests
+
+```bash
+# Run all tests
+clarinet test
+
+# Run specific test file
+clarinet test tests/works-on-my-machine-emulator_test.ts
+```
+
+### Deployment
+
+```bash
+# Deploy to Devnet
+clarinet integrate
+
+# Deploy to Testnet (requires configuration)
+clarinet deploy --testnet
+```
+
+## Contract Usage
+
+### works-on-my-machine-emulator
+
+```clarity
+;; Submit an environment snapshot
+(contract-call? .works-on-my-machine-emulator submit-environment env-hash config-data)
+
+;; Verify reproduction attempt
+(contract-call? .works-on-my-machine-emulator verify-reproduction bug-id success)
+
+;; Query environment state
+(contract-call? .works-on-my-machine-emulator get-environment env-id)
+```
+
+### heisenbug-time-freezer
+
+```clarity
+;; Capture bug state at specific timestamp
+(contract-call? .heisenbug-time-freezer capture-bug-state bug-id log-level)
+
+;; Retrieve temporal bug data
+(contract-call? .heisenbug-time-freezer get-bug-state bug-id)
+
+;; Query bugs by log level
+(contract-call? .heisenbug-time-freezer get-bugs-by-log-level log-level)
+```
+
+## Development
+
+### Project Structure
 
 ```
 Bug-Repro-Camera-Obscura/
@@ -47,6 +131,8 @@ Bug-Repro-Camera-Obscura/
 │   ├── works-on-my-machine-emulator.clar
 │   └── heisenbug-time-freezer.clar
 ├── tests/
+│   ├── works-on-my-machine-emulator_test.ts
+│   └── heisenbug-time-freezer_test.ts
 ├── settings/
 │   ├── Devnet.toml
 │   ├── Testnet.toml
@@ -56,79 +142,51 @@ Bug-Repro-Camera-Obscura/
 └── README.md
 ```
 
-## Getting Started
+### Adding New Contracts
 
-### Prerequisites
-
-- Clarinet CLI installed
-- Node.js and npm
-- Git
-
-### Installation
-
-1. Clone the repository:
 ```bash
-git clone <repository-url>
-cd Bug-Repro-Camera-Obscura
+clarinet contract new <contract-name>
 ```
 
-2. Install dependencies:
-```bash
-npm install
-```
+### Code Quality
 
-### Development
+Ensure all contracts pass syntax and type checking:
 
-Check contract syntax:
 ```bash
 clarinet check
 ```
 
-Run tests:
-```bash
-clarinet test
-```
-
-Open Clarinet console:
-```bash
-clarinet console
-```
-
-## Usage
-
-### works-on-my-machine-emulator
-
-This contract allows developers to:
-1. Register their machine environment state
-2. Record bug reproduction scenarios
-3. Share immutable bug states with team members
-4. Compare environmental differences across machines
-
-### heisenbug-time-freezer
-
-This contract enables:
-1. Capturing bugs that appear under specific log levels
-2. Creating frozen snapshots of bug states
-3. Analyzing observer-dependent bugs
-4. Preserving debugging contexts for later analysis
-
 ## Contributing
 
-Contributions are welcome! Please follow the standard GitHub flow:
-
 1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## Security Considerations
+
+- All bug data stored on-chain is public and immutable
+- Avoid storing sensitive production data or credentials
+- Environment snapshots should be sanitized before submission
+- Access control mechanisms are implemented for critical functions
+
+## Roadmap
+
+- [ ] Integration with popular bug tracking systems
+- [ ] Enhanced privacy features for sensitive bug data
+- [ ] Cross-chain bug verification
+- [ ] Automated reproduction environment provisioning
+- [ ] Machine learning integration for bug pattern recognition
 
 ## License
 
-This project is open source and available under the MIT License.
+MIT License - see LICENSE file for details
 
-## Support
+## Contact
 
-For issues, questions, or contributions, please open an issue in the GitHub repository.
+For questions, issues, or contributions, please open an issue on GitHub.
 
 ## Acknowledgments
 
-Special thanks to all developers who've struggled with "works on my machine" bugs and Heisenbugs - this tool is for you.
+Built with Clarinet and the Stacks ecosystem tools. Special thanks to the Clarity smart contract community for their continued support and innovation.
